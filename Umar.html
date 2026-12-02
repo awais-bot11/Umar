@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I'm Sorry, My Love ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ffe4ec,
+        #f2e3ff,
+        #e5efff
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 28px;
+    text-align: center;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.82);
+
+    box-shadow:
+        0 15px 50px rgba(180,110,160,0.18);
+
+    border: 1px solid white;
+}
+
+.flower {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d66b99;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.intro {
+    color: #777;
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #ed9dbd,
+        #c99be9
+    );
+
+    color: white;
+    padding: 15px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 40px;
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 18px rgba(210,130,180,0.25);
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+#message {
+    display: none;
+    margin-top: 30px;
+    text-align: left;
+    animation: appear 1s ease;
+}
+
+#letter {
+    color: #6e5968;
+    font-size: 16px;
+    line-height: 2;
+    white-space: pre-wrap;
+    min-height: 100px;
+}
+
+.final {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+    animation: appear 1s ease;
+}
+
+.final h2 {
+    color: #d66b99;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.yes-button {
+    background: linear-gradient(
+        135deg,
+        #ed91b5,
+        #d66b99
+    );
+}
+
+.no-button {
+    background: #aaa;
+}
+
+.signature {
+    color: #c77ca2;
+    text-align: center;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 1;
+
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .container {
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    #letter {
+        font-size: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="flower">
+        🌸 💗 🌸
+    </div>
+
+    <h1>Hey, My Love! ❤️</h1>
+
+    <p class="intro">
+
+        I have something special to tell you...
+
+        <br>
+
+        Please open this little message
+        from my heart. 🥺
+
+    </p>
+
+    <button
+        id="openButton"
+        onclick="openMessage()">
+
+        Open My Message ❤️
+
+    </button>
+
+
+    <!-- APOLOGY MESSAGE -->
+
+    <div id="message">
+
+        <h1 style="text-align:center;">
+
+            I'm Really Sorry 🥺
+
+        </h1>
+
+        <div id="letter"></div>
+
+
+        <!-- FINAL QUESTION -->
+
+        <div class="final" id="final">
+
+            <div style="font-size:45px;">
+
+                🥺💗🌸
+
+            </div>
+
+            <h2>
+
+                Can you forgive me? ❤️
+
+            </h2>
+
+            <p style="
+                text-align:center;
+                color:#92758a;
+                line-height:1.8;
+            ">
+
+                You mean so much to me.
+
+                I hope we can smile
+                together again. 💕
+
+            </p>
+
+
+            <!-- YES AND NO BUTTONS -->
+
+            <div class="button-group">
+
+                <button
+                    class="yes-button"
+                    onclick="sendAnswer('YES ❤️')">
+
+                    Yes ❤️
+
+                </button>
+
+
+                <button
+                    class="no-button"
+                    onclick="sendAnswer('NO 🥺')">
+
+                    No 🥺
+
+                </button>
+
+            </div>
+
+
+            <p class="signature">
+
+                Forever sending you love ❤️
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// APOLOGY MESSAGE
+
+const apology = `My Love, My Bhalo! ❤️🥺
+
+I am really, really sorry!
+Sorry, Sorry, Sorry! ❤️
+
+Main kabhi bhi aapko pareshan nahi karna chahta tha. I swear, mera intention kabhi bhi aapko hurt karna ya upset karna nahi tha.
+
+Main bas aapko lekar thora zyada possessive ho jata hoon. Shayad isi wajah se kabhi kabhi overreact kar jata hoon aur aisi baatein kar deta hoon jo mujhe nahi karni chahiye.
+
+Lekin iska matlab yeh bilkul nahi ke main aapki feelings ko hurt karna chahta hoon.
+
+You are really special to me. ❤️ Aur main nahi chahta ke meri kisi baat ya reaction ki wajah se aap sad hon.
+
+I know ke sirf sorry keh dene se sab kuch theek nahi hota, lekin main genuinely apni mistake samajhna aur khud ko better banana chahta hoon.
+
+Please meri baat ko samajhne ki koshish karna.
+
+I am really sorry, My Love, My Bhalo! 🥺💗`;
+
+
+// OPEN MESSAGE FUNCTION
+
+let started = false;
+
+function openMessage() {
+
+    if (started) return;
+
+    started = true;
+
+    document.getElementById("openButton")
+        .style.display = "none";
+
+    document.getElementById("message")
+        .style.display = "block";
+
+    createHearts();
+
+    let i = 0;
+
+    const letter = document.getElementById("letter");
+
+    function typeText() {
+
+        if (i < apology.length) {
+
+            letter.textContent += apology.charAt(i);
+
+            i++;
+
+            setTimeout(typeText, 32);
+
+        }
+
+        else {
+
+            document.getElementById("final")
+                .style.display = "block";
+
+            createHearts();
+
+        }
+
+    }
+
+    typeText();
+
+}
+
+
+// FLOATING HEARTS FUNCTION
+
+function createHearts() {
+
+    const symbols = [
+        "❤️",
+        "💗",
+        "💕",
+        "🌸",
+        "💖"
+    ];
+
+    for (let i = 0; i < 15; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.textContent =
+                symbols[
+                    Math.floor(Math.random() * symbols.length)
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 9000);
+
+        }, i * 180);
+
+    }
+
+}
+
+
+// WHATSAPP RESPONSE FUNCTION
+
+function sendAnswer(answer) {
+
+    // ADD YOUR WHATSAPP NUMBER HERE
+    // Pakistan example: 923001234567
+
+    const myNumber = "923159551336";
+
+    const message =
+        "My Love's response to your apology website: " + answer;
+
+    const whatsappURL =
+        "https://wa.me/" +
+        myNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
